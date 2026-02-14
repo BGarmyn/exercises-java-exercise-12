@@ -1,6 +1,7 @@
 package com.serenitydojo;
 
 import com.serenitydojo.exceptions.FileLoader;
+import com.serenitydojo.exceptions.MissingWelcomeFileException;
 import org.junit.Test;
 
 import java.io.IOException;
@@ -49,12 +50,9 @@ public class WhenWorkingWithExceptions {
      * Create a custom runtime exception called MissingWelcomeFileException,
      * and update the fileHasText() method to throw this exception if no matching file is found.
      */
-    @Test
+    @Test (expected = MissingWelcomeFileException.class)
     public void catchingCustomExceptionsWhenTheFileDoesNotExist() {
         FileLoader fileLoader = new FileLoader();
-        // assertThatThrownBy(() -> {
-            assertThat(fileLoader.fileHasText("does-not-exist.txt","Hello World")).isFalse();
-        // }).isInstanceOf(MissingWelcomeFileException.class);
-
+        assertThat(fileLoader.fileHasText("does-not-exist.txt","Hello World")).isFalse();
     }
 }
